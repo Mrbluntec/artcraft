@@ -48,7 +48,7 @@ impl ArtcraftGrokImagineVideo1p5CostState {
   /// from what xAI bills.
   ///
   /// Does NOT include the per-batch multiplier and does NOT include the
-  /// ArtCraft markup. Used by tests to assert parity with grok_api_client.
+  /// MOGA Studio markup. Used by tests to assert parity with grok_api_client.
   pub fn base_cost_in_cents_for_one_video(&self) -> u64 {
     self.build_equivalent_grok_request().calculate_cost_in_cents()
   }
@@ -82,7 +82,7 @@ impl ArtcraftGrokImagineVideo1p5CostState {
 
   /// Build a `GrokVideoGenerationRequest` whose pricing-relevant fields
   /// exactly mirror this cost state, so the grok_api_client calculator
-  /// produces the same number ArtCraft would owe for one video. Non-pricing
+  /// produces the same number MOGA Studio would owe for one video. Non-pricing
   /// fields (prompt, aspect_ratio, user) are left empty — they don't affect
   /// cost.
   fn build_equivalent_grok_request(&self) -> GrokVideoGenerationRequest {
@@ -285,7 +285,7 @@ mod tests {
 
     #[test]
     fn credits_equal_usd_cents() {
-      // ArtCraft credits == USD cents, as in the v1 module.
+      // MOGA Studio credits == USD cents, as in the v1 module.
       let resolutions = [
         None,
         Some(RouterResolution::FourEightyP),

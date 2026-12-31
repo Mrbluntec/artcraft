@@ -66,7 +66,7 @@ pub(crate) fn sync_tauri_credentials(cookie_store: &CookieStore, storyteller_cre
   }
 
   if replace_credentials {
-    info!("Syncing ArtCraft credentials ...");
+    info!("Syncing MOGA Studio credentials ...");
     storyteller_credential_manager.set_credentials(&current_http_plugin_credentials)?;
     // NB: tauri-plugin-http stores the credentials on disk, so we can defer to that for now.
     //storyteller_credential_manager.persist_all_to_disk()?;
@@ -79,7 +79,7 @@ pub fn get_credentials_from_cookie_store(cookie_jar: &CookieStore, api_url: &Url
   let mut avt_cookie = None;
   let mut session_cookie = None;
 
-  // Only cookies applicable to our API origin can become ArtCraft credentials.
+  // Only cookies applicable to our API origin can become MOGA Studio credentials.
   for (name, value) in cookie_jar.get_request_values(api_url) {
     match name {
       AVT_COOKIE_NAME => avt_cookie = Some(StorytellerAvtCookie::new(value.to_owned())),

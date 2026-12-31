@@ -385,7 +385,7 @@ export const TopBar = ({ pageName }: Props) => {
       case "APPS":
         return ["Home"];
       default:
-        return ["ArtCraft"];
+        return ["MOGA Studio"];
     }
   };
 
@@ -441,12 +441,12 @@ export const TopBar = ({ pageName }: Props) => {
           >
             {/* <div className="mr-2" data-tauri-drag-region>
               <span className="sr-only" data-tauri-drag-region>
-                ArtCraft
+                MOGA Studio
               </span>
               <img
                 className="h-[24px] w-auto"
                 src={logoSrc}
-                alt="ArtCraft Logo"
+                alt="MOGA Studio Logo"
                 data-tauri-drag-region
               />
             </div> */}

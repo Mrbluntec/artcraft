@@ -47,7 +47,7 @@ impl ArtcraftSeedance2p5CostState {
       maybe_total_input_seconds,
     );
 
-    // ArtCraft credits: 100 credits = $1.00, so credits = cents.
+    // MOGA Studio credits: 100 credits = $1.00, so credits = cents.
     VideoGenerationCostEstimate {
       cost_in_credits: Some(usd_cents),
       cost_in_usd_cents: Some(usd_cents),

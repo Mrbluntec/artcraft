@@ -29,7 +29,7 @@ pub struct ProviderJob {
   /// fal's queue URLs.
   pub maybe_status_url: Option<String>,
   pub maybe_response_url: Option<String>,
-  /// The ArtCraft prompt the results are attributed to.
+  /// The MOGA Studio prompt the results are attributed to.
   pub maybe_prompt_token: Option<String>,
   /// The library batch the results go into.
   pub batch_token: String,

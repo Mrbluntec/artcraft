@@ -22,7 +22,7 @@ pub enum UserSignupSource {
   #[serde(rename = "artcraft")]
   ArtCraft,
 
-  /// ArtCraft Tauri App Onboard Flow
+  /// MOGA Studio Tauri App Onboard Flow
   #[serde(rename = "artcraft_app")]
   ArtCraftApp,
 

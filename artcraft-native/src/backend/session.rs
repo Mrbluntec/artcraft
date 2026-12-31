@@ -1,5 +1,5 @@
 //! Where the signed-in session lives: our own file under `~/Artcraft/credentials`, seeded on
-//! first run from the Tauri app's cookie jar so an existing ArtCraft login carries over.
+//! first run from the Tauri app's cookie jar so an existing MOGA Studio login carries over.
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -12,11 +12,11 @@ use log::{info, warn};
 use serde::{Deserialize, Serialize};
 
 /// The Tauri app's identifier: its cookie jar lives in `<cache dir>/<identifier>/.cookies`.
-const TAURI_APP_IDENTIFIER: &str = "ai.artcraft.app";
+const TAURI_APP_IDENTIFIER: &str = "ec.moga.studio";
 const TAURI_COOKIES_FILENAME: &str = ".cookies";
 const CREDENTIALS_FILENAME: &str = "native_session.json";
 
-/// The two ArtCraft cookies, as sent on every request (`Cookie: visitor=…; session=…`).
+/// The two MOGA Studio cookies, as sent on every request (`Cookie: visitor=…; session=…`).
 #[derive(Clone, Default, Serialize, Deserialize)]
 pub struct Credentials {
   pub session: String,
@@ -62,7 +62,7 @@ pub fn load(root: &Path) -> Option<Credentials> {
     }
   }
   let imported = import_tauri_cookies()?;
-  info!("Imported the ArtCraft login from the desktop app's cookie jar");
+  info!("Imported the MOGA Studio login from the desktop app's cookie jar");
   save(root, &imported);
   Some(imported)
 }
@@ -88,7 +88,7 @@ fn credentials_path(root: &Path) -> PathBuf {
   root.join("credentials").join(CREDENTIALS_FILENAME)
 }
 
-/// Reads `session` and `visitor` for the ArtCraft API from the Tauri HTTP plugin's jar: a JSON
+/// Reads `session` and `visitor` for the MOGA Studio API from the Tauri HTTP plugin's jar: a JSON
 /// array of `cookie_store` cookies (`{"raw_cookie": "...", "domain": {...}, "expires": {...}}`).
 fn import_tauri_cookies() -> Option<Credentials> {
   let path = directories::BaseDirs::new()?.cache_dir().join(TAURI_APP_IDENTIFIER).join(TAURI_COOKIES_FILENAME);

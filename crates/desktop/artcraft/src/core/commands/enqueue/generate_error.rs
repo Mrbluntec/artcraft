@@ -38,7 +38,7 @@ pub enum GenerateError {
   /// Issue with Artcraft router downloads
   ArtcraftRouterDownloadError(DownloadError),
 
-  /// A provider we don't support yet in ArtCraft "the Tauri app" part.
+  /// A provider we don't support yet in MOGA Studio "the Tauri app" part.
   ArtcraftRouterNotYetSupportedProvider(&'static str),
 
   /// There was a billing, credits, or payments issue.

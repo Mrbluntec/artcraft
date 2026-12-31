@@ -1,4 +1,4 @@
-//! Commands' native implementation + real ArtCraft bindings + loopback HTTP.
+//! Commands' native implementation + real MOGA Studio bindings + loopback HTTP.
 //! All listeners bind to an ephemeral local port; no production host is contacted.
 use super::*;
 use crate::core::state::data_dir::app_data_root::AppDataRoot;

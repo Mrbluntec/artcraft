@@ -48,7 +48,7 @@ pub async fn omni_gen_list_image_models(
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum OmniGenImageModelsProvider {
-  /// Only models available through ArtCraft.
+  /// Only models available through MOGA Studio.
   Artcraft,
   /// All known models across all providers.
   All,

@@ -69,7 +69,7 @@ impl ModelCreator {
   pub fn get_name(&self) -> &'static str {
     match self {
       Self::Alibaba => "Alibaba",
-      Self::ArtCraft => "ArtCraft",
+      Self::ArtCraft => "MOGA Studio",
       Self::BlackForestLabs => "Black Forest Labs",
       Self::Bytedance => "ByteDance",
       Self::Deemos => "Deemos",
@@ -253,7 +253,7 @@ mod tests {
     #[test]
     fn get_name() {
       assert_eq!(ModelCreator::Alibaba.get_name(), "Alibaba");
-      assert_eq!(ModelCreator::ArtCraft.get_name(), "ArtCraft");
+      assert_eq!(ModelCreator::ArtCraft.get_name(), "MOGA Studio");
       assert_eq!(ModelCreator::BlackForestLabs.get_name(), "Black Forest Labs");
       assert_eq!(ModelCreator::Bytedance.get_name(), "ByteDance");
       assert_eq!(ModelCreator::Fal.get_name(), "fal");

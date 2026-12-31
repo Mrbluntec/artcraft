@@ -4,7 +4,7 @@ import { GenerationProvider } from "@storyteller/api-enums";
 import { buildImageModelsFromListing } from "../loader/buildModelsFromListing.js";
 import { imageModelForProvider } from "./imageModelForProvider.js";
 
-it("switches Midjourney capabilities without changing the ArtCraft catalog model", () => {
+it("switches Midjourney capabilities without changing the MOGA Studio catalog model", () => {
   const [model] = buildImageModelsFromListing([], [{
     model: "midjourney_8", batch_size_options: [1, 2, 4], batch_size_default: 1,
     image_refs_supported: true, image_refs_max: 4,

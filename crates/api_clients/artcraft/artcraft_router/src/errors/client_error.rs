@@ -43,7 +43,7 @@ pub enum ClientError {
   /// The caller requested zero generations, which is never valid.
   UserRequestedZeroGenerations,
 
-  /// ArtCraft only accepts media tokens for image inputs, not raw URLs.
+  /// MOGA Studio only accepts media tokens for image inputs, not raw URLs.
   ArtcraftOnlySupportsMediaTokens,
 
   /// Fal only accepts image URLs for image inputs, not media tokens.
@@ -88,7 +88,7 @@ impl Display for ClientError {
         write!(f, "Cannot request zero generations")
       }
       Self::ArtcraftOnlySupportsMediaTokens => {
-        write!(f, "ArtCraft only supports media tokens for image inputs; upload the image first to obtain a media token")
+        write!(f, "MOGA Studio only supports media tokens for image inputs; upload the image first to obtain a media token")
       }
       Self::FalOnlySupportsUrls => {
         write!(f, "Fal only supports image URLs for image inputs, not media tokens")

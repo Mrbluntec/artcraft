@@ -9,7 +9,7 @@ use crate::generate::generate_video::providers::artcraft::grok_imagine_video_1p5
 use crate::generate::generate_video::video_generation_draft_or_request::VideoGenerationDraftOrRequest;
 use crate::generate::generate_video::video_generation_request::VideoGenerationRequest;
 
-/// Build an ArtCraft-routed Grok Imagine Video 1.5 preview request.
+/// Build an MOGA Studio-routed Grok Imagine Video 1.5 preview request.
 ///
 /// Same constraints as the v1 variant — xAI v1.5 still supports only 480p
 /// and 720p and no 21:9 ultra-wide. The on-wire model identifier is
@@ -140,7 +140,7 @@ mod tests {
 
     #[test]
     fn url_start_frame_rejected() {
-      // ArtCraft's omni endpoint requires media tokens — URLs are rejected
+      // MOGA Studio's omni endpoint requires media tokens — URLs are rejected
       // (unlike the direct Grok provider, which is URL-only).
       let result = build_artcraft_grok_imagine_video_1p5(GenerateVideoRequestBuilder {
         start_frame: Some(ImageRef::Url("https://example.com".to_string())),

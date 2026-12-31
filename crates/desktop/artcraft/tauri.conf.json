@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2.0.0-rc",
-  "productName": "ArtCraft",
+  "productName": "MOGA Studio",
   "version": "0.42.1",
-  "identifier": "ai.artcraft.app",
+  "identifier": "ec.moga.studio",
   "build": {
     "frontendDist": "../../../frontend/apps/artcraft/dist",
     "devUrl": "http://localhost:5173",

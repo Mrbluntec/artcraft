@@ -36,7 +36,7 @@ export function installBrowserFixture() {
       // Use the bundled model overlay, as the app does when the listing is unavailable.
       if (command === "list_image_models_command" || command === "list_video_models_command") throw new Error("Offline model listing fixture");
       if (command === "plugin:app|version") return "0.0.0-benchmark";
-      if (command === "plugin:app|name") return "ArtCraft Benchmark";
+      if (command === "plugin:app|name") return "MOGA Studio Benchmark";
       if (command === "plugin:os|platform") return "macos";
       if (command.startsWith("plugin:http|")) throw new Error("Network disabled in performance fixture");
       return { success: true, payload: {} };

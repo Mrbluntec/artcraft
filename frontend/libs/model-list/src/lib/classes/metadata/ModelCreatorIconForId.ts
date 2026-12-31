@@ -29,9 +29,9 @@ export const MODEL_ID_PREFIX_CREATORS: Array<[string, ModelCreator]> = [
   ["qwen", ModelCreator.Alibaba],
   ["suno", ModelCreator.Suno],
   ["seed_audio", ModelCreator.Bytedance],
-  // Beeble SwitchX (background change) has no provider icon — use the ArtCraft
-  // mark since it's surfaced as an ArtCraft feature.
-  ["switch_x", ModelCreator.ArtCraft],
+  // Beeble SwitchX (background change) has no provider icon — use the MOGA Studio
+  // mark since it's surfaced as an MOGA Studio feature.
+  ["switch_x", ModelCreator.MOGA Studio],
   // 3D mesh / splat models (not in ALL_MODELS_LIST).
   ["hunyuan", ModelCreator.Tencent],
   ["marble", ModelCreator.WorldLabs],

@@ -44,7 +44,7 @@ pub async fn generate(request: OmniRequest, modality: Modality, app: &AppHandle)
     Some(creds) => creds,
     None => {
       notify_frontend_of_errors(app, &GenerateError::MissingCredentials(MissingCredentialsReason::NeedsStorytellerCredentials)).await;
-      return Err(command_error(CommandErrorStatus::Unauthorized, "needs_storyteller_credentials", "You need to be logged into ArtCraft.".into()));
+      return Err(command_error(CommandErrorStatus::Unauthorized, "needs_storyteller_credentials", "You need to be logged into MOGA Studio.".into()));
     },
   };
   let mut fields = request.api_fields(modality);

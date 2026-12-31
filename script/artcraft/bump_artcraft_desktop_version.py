@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Bump the ArtCraft desktop app version across all three version files.
+Bump the MOGA Studio desktop app version across all three version files.
 
 Usage:
   python bump_artcraft_desktop_version.py           # auto-bump minor (0.9.x -> 0.10.0)

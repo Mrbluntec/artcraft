@@ -80,7 +80,7 @@ describe("desktop catalog", () => {
     expect(models.every((model) => model.tags?.includes(ModelTag.InstructiveEdit))).toBe(true);
   });
 
-  it("routes the generic Grok overlays through ArtCraft", () => {
+  it("routes the generic Grok overlays through MOGA Studio", () => {
     for (const model of [...IMAGE_MODELS, ...VIDEO_MODELS].filter((model) =>
       model.tauriId.startsWith("grok_"),
     )) {
@@ -88,7 +88,7 @@ describe("desktop catalog", () => {
     }
   });
 
-  it("keeps Sora and Marble models available through ArtCraft after hydration", () => {
+  it("keeps Sora and Marble models available through MOGA Studio after hydration", () => {
     const images = buildImageModelsFromListing(IMAGE_MODELS, [
       { model: "gpt_image_1", image_refs_supported: true },
     ]);
@@ -236,7 +236,7 @@ it("uses the new model's default when a saved quality tier is unsupported", () =
   expect(model.resolveQuality(CommonQuality.Low)).toBe("low");
 });
 
-it("offers ArtCraft and direct Midjourney only for supported Midjourney models", () => {
+it("offers MOGA Studio and direct Midjourney only for supported Midjourney models", () => {
   const models = buildImageModelsFromListing([], [
     { model: "midjourney_7" }, { model: "midjourney_7_niji" },
     { model: "midjourney_8" }, { model: "future_image" },

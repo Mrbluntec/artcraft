@@ -1,5 +1,5 @@
 //! Starting an image generation at Midjourney or fal (the Tauri app's `handle_midjourney` and
-//! `handle_fal`): the ArtCraft prompt record, then the provider's request through the router.
+//! `handle_fal`): the MOGA Studio prompt record, then the provider's request through the router.
 
 use artcraft_client::credentials::storyteller_credential_set::StorytellerCredentialSet;
 use artcraft_client::endpoints::prompts::create_prompt::create_prompt;
@@ -56,7 +56,7 @@ pub async fn submit(host: &ApiHost, creds: Option<&StorytellerCredentialSet>, ac
   match provider {
     Provider::Midjourney => submit_midjourney(host, creds, accounts, fields, image_urls).await,
     Provider::Fal => submit_fal(host, creds, accounts, fields, image_urls).await,
-    Provider::Artcraft => Err("ArtCraft generations go through OmniGen".into()),
+    Provider::Artcraft => Err("MOGA Studio generations go through OmniGen".into()),
   }
 }
 
@@ -133,7 +133,7 @@ fn new_job(provider: Provider, fields: &Map<String, Value>, batch_count: u32, pr
 /// (`GenericProviderBillingBlock`).
 fn router_message(provider: Provider) -> impl Fn(ArtcraftRouterError) -> SubmitError {
   move |err| match err {
-    ArtcraftRouterError::ProviderBillingError(_) => SubmitError::Message(format!("Please set up {} on their website to use it with ArtCraft.", provider.label())),
+    ArtcraftRouterError::ProviderBillingError(_) => SubmitError::Message(format!("Please set up {} on their website to use it with MOGA Studio.", provider.label())),
     other => SubmitError::Message(other.to_string()),
   }
 }

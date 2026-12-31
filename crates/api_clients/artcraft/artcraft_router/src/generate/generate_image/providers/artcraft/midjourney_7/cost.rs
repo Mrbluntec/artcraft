@@ -2,7 +2,7 @@ use crate::generate::generate_image::image_generation_cost_estimate::ImageGenera
 use crate::generate::generate_image::providers::artcraft::midjourney_7::request::ArtcraftMidjourney7RequestState;
 
 /// Cost state for Artcraft Midjourney 7. Pricing mirrors the Kinovi
-/// midjourney_7 provider 1:1 in USD cents — ArtCraft credits map cent-for-cent.
+/// midjourney_7 provider 1:1 in USD cents — MOGA Studio credits map cent-for-cent.
 ///
 /// | batch | credits | USD cents |
 /// |-------|---------|-----------|

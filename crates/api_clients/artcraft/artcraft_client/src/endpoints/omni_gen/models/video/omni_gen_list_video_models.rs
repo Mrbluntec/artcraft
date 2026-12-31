@@ -49,7 +49,7 @@ pub async fn omni_gen_list_video_models(
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum OmniGenVideoModelsProvider {
-  /// Only models available through ArtCraft.
+  /// Only models available through MOGA Studio.
   Artcraft,
   /// All known models across all providers.
   All,

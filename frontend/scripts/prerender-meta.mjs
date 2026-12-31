@@ -89,7 +89,7 @@ const injectMeta = (html, meta, route, toAbsoluteUrl, defaultImage) => {
     "<!-- prerender-meta:start -->",
     `<link rel="canonical" href="${esc(url)}" />`,
     `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="ArtCraft" />`,
+    `<meta property="og:site_name" content="MOGA Studio" />`,
     `<meta property="og:title" content="${esc(ogTitle)}" />`,
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     `<meta property="og:url" content="${esc(url)}" />`,

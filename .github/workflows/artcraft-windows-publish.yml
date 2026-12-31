@@ -117,8 +117,8 @@ jobs:
         with:
           projectPath: ./crates/desktop/artcraft
           tagName: artcraft-v__VERSION__ # the action automatically replaces __VERSION__ with the app version.
-          releaseName: "ArtCraft v__VERSION__"
-          releaseBody: "Production build of ArtCraft. See the assets below to download and install."
+          releaseName: "MOGA Studio v__VERSION__"
+          releaseBody: "Production build of MOGA Studio. See the assets below to download and install."
           releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }}

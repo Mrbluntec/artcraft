@@ -263,7 +263,7 @@ jobs:
         run: |
           set -euo pipefail
           version="$(jq -r .version crates/desktop/artcraft/tauri-mac.conf.json)"
-          app_bundle="target/$TARGET/release/bundle/macos/ArtCraft.app"
+          app_bundle="target/$TARGET/release/bundle/macos/MOGA Studio.app"
           exe_name="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app_bundle/Contents/Info.plist")"
           actual_archs="$(lipo -archs "$app_bundle/Contents/MacOS/$exe_name" | tr ' ' '\n' | awk 'NF' | sort | paste -sd ' ' -)"
           if [ "$actual_archs" != "$LIPO_ARCH" ]; then
@@ -322,7 +322,7 @@ jobs:
           set -euo pipefail
           version="$(jq -r .version crates/desktop/artcraft/tauri-mac.conf.json)"
           tag="artcraft-v$version"
-          title="ArtCraft v$version"
+          title="MOGA Studio v$version"
           arm_dmg="artifacts/ArtCraft_${version}_aarch64.dmg"
           intel_dmg="artifacts/ArtCraft_${version}_x64.dmg"
           for file in "$arm_dmg" "$intel_dmg"; do

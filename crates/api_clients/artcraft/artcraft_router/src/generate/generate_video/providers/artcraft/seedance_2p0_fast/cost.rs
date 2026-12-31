@@ -5,7 +5,7 @@ use crate::generate::generate_video::providers::artcraft::seedance_2p0_fast::req
 
 // -- Pricing constants --
 //
-// ArtCraft credits: 100 credits = $1.00. Credits always equal USD cents.
+// MOGA Studio credits: 100 credits = $1.00. Credits always equal USD cents.
 //
 // The per-second USD price varies by resolution.
 
@@ -65,7 +65,7 @@ impl ArtcraftSeedance2p0FastCostState {
 
     let usd_cents = (self.duration_seconds as f64 * cents_per_second * self.batch_count as f64).round() as u64;
 
-    // ArtCraft credits: 100 credits = $1.00, so credits = cents.
+    // MOGA Studio credits: 100 credits = $1.00, so credits = cents.
     VideoGenerationCostEstimate {
       cost_in_credits: Some(usd_cents),
       cost_in_usd_cents: Some(usd_cents),

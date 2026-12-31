@@ -1,6 +1,6 @@
 [package]
 name = "artcraft_native"
-description = "ArtCraft desktop app in pure Rust: an egui UI over the ArtCraft API client (no Tauri, no webview)"
+description = "MOGA Studio desktop app in pure Rust: an egui UI over the MOGA Studio API client (no Tauri, no webview)"
 version = "0.1.0"
 edition = "2021"
 publish = false

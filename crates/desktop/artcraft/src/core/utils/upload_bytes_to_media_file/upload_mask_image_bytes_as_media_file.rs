@@ -10,7 +10,7 @@ use tokens::tokens::media_files::MediaFileToken;
 
 use crate::core::commands::enqueue::generate_error::GenerateError;
 
-/// Upload raw mask image bytes to ArtCraft, returning the resulting MediaFileToken.
+/// Upload raw mask image bytes to MOGA Studio, returning the resulting MediaFileToken.
 ///
 /// The mask bytes are first normalized via `normalize_image_bytes_to_flux_mask`
 /// (transparent pixels → black/ignore, opaque pixels → white/interest region),

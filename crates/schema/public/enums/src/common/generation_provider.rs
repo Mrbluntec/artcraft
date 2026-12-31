@@ -1,7 +1,7 @@
 //! This is an important enum.
 //!
 //! It's used in storyteller-web inference generation, the cost estimate handler,
-//! the ArtCraft Tauri app, and more.
+//! the MOGA Studio Tauri app, and more.
 //!
 //! Do not change the values here without cause or care.
 

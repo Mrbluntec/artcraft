@@ -1,4 +1,4 @@
-//! The ArtCraft prompt record for an image request sent to another provider (Midjourney, fal),
+//! The MOGA Studio prompt record for an image request sent to another provider (Midjourney, fal),
 //! created first so the results can be attributed to it.
 
 use artcraft_api_defs::prompts::create_prompt::CreatePromptRequest;
@@ -81,7 +81,7 @@ fn provider_to_generation_provider(provider: RouterProvider) -> GenerationProvid
     RouterProvider::Artcraft => GenerationProvider::Artcraft,
     RouterProvider::Midjourney => GenerationProvider::Midjourney,
     RouterProvider::Fal => GenerationProvider::Fal,
-    // Unused providers -> ArtCraft
+    // Unused providers -> MOGA Studio
     RouterProvider::KinoviWeb => GenerationProvider::Artcraft ,
     RouterProvider::GmiCloud => GenerationProvider::Artcraft,
     RouterProvider::GrokApi => GenerationProvider::Artcraft,

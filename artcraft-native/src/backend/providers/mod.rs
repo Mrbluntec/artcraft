@@ -1,6 +1,6 @@
 //! Generating through another provider (`ClassyModelSelector`'s "Select Provider"): Midjourney
-//! with the user's own account, or fal with their API key, instead of ArtCraft. Images only;
-//! video always runs on ArtCraft. Jobs are tracked here (they aren't ArtCraft jobs) and their
+//! with the user's own account, or fal with their API key, instead of MOGA Studio. Images only;
+//! video always runs on MOGA Studio. Jobs are tracked here (they aren't MOGA Studio jobs) and their
 //! results uploaded into the user's library, like the Tauri app.
 
 pub mod accounts;
@@ -30,7 +30,7 @@ impl Provider {
   /// The picker's name (`getProviderDisplayName`).
   pub fn label(self) -> &'static str {
     match self {
-      Provider::Artcraft => "ArtCraft",
+      Provider::Artcraft => "MOGA Studio",
       Provider::Midjourney => "Midjourney",
       Provider::Fal => "FAL",
     }
@@ -46,7 +46,7 @@ impl Provider {
   }
 
   /// The providers `model_id` can run on, the default first (`ImageModels.ts`,
-  /// `buildModelsFromListing.ts`): fal for four ArtCraft models, Midjourney directly for
+  /// `buildModelsFromListing.ts`): fal for four MOGA Studio models, Midjourney directly for
   /// Midjourney's.
   pub fn for_model(model_id: &str) -> &'static [Provider] {
     match model_id {

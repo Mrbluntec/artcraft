@@ -14,7 +14,7 @@ use crate::errors::client_error::ClientError;
 use crate::generate::generate_audio::audio_generation_draft_context::AudioGenerationDraftContext;
 use crate::generate::generate_video::providers::kinovi::upload::upload_to_kinovi_web;
 
-/// A single unresolved audio reference: either an ArtCraft/public URL or a
+/// A single unresolved audio reference: either an MOGA Studio/public URL or a
 /// media file token that resolves to one via the draft context's map.
 #[derive(Debug, Clone)]
 pub enum SingleAudioRef {

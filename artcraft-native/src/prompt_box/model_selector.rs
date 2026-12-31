@@ -238,7 +238,7 @@ mod tests {
       harness.step();
     }
     harness.run();
-    assert!(harness.query_by_label("ArtCraft").is_some(), "the submenu lists the providers");
+    assert!(harness.query_by_label("MOGA Studio").is_some(), "the submenu lists the providers");
     harness.get_by_label("FAL").click();
     harness.run();
     assert_eq!(harness.state().picked, vec![("nano_banana_pro".to_owned(), Some(Provider::Fal))]);

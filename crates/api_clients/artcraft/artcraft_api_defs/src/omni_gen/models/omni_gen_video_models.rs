@@ -25,7 +25,7 @@ pub struct OmniGenVideoModelsQuery {
 #[derive(Serialize, Deserialize, ToSchema, Debug, Clone, Copy)]
 #[serde(rename_all = "snake_case")]
 pub enum OmniGenVideoModelsProvider {
-  /// Only models available through ArtCraft.
+  /// Only models available through MOGA Studio.
   Artcraft,
   /// All known models across all providers.
   All,

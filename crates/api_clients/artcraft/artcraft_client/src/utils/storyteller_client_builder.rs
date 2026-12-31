@@ -5,7 +5,7 @@ use reqwest::{Client, ClientBuilder};
 use crate::utils::api_host::ApiHost;
 
 /// Every request to our API is built from this so the desktop client identifies itself
-/// consistently (`User-Agent` and `Origin`). Only use it for Storyteller / ArtCraft APIs.
+/// consistently (`User-Agent` and `Origin`). Only use it for Storyteller / MOGA Studio APIs.
 pub(crate) fn storyteller_client_builder(api_host: &ApiHost) -> ClientBuilder {
   let mut headers = HeaderMap::new();
   headers.insert(ORIGIN, HeaderValue::from_static(api_host.request_origin()));

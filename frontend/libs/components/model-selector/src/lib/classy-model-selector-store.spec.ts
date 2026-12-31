@@ -20,7 +20,7 @@ afterEach(() => {
 });
 
 it.each(RETIRED_SELECTIONS)(
-  "uses ArtCraft for stale $provider selections of $modelId in generation and pricing",
+  "uses MOGA Studio for stale $provider selections of $modelId in generation and pricing",
   ({ page, modelId, provider }) => {
     useClassyModelSelectorStore.setState({
       selectedProviders: { [page]: { [modelId]: provider } },

@@ -209,7 +209,7 @@ export function HelpMenuButton({
       action: "github",
     },
     {
-      label: "ArtCraft Studios",
+      label: "MOGA Studios",
       selected: false,
       icon: <YoutubeIcon  className="text-base" />,
       action: "artcraft",

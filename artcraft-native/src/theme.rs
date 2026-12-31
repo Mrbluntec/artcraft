@@ -1,4 +1,4 @@
-//! Colours, type and shapes of the ArtCraft webapp's brutalist system
+//! Colours, type and shapes of the MOGA Studio webapp's brutalist system
 //! (`artcraft-services/frontend/apps/artcraft-webapp`): near-black surfaces, white/15 hairlines,
 //! Archivo display type, Inter body text, Geist Mono labels and 3 px corners on anything
 //! pressable. Large surfaces (panels, cards, media tiles) stay square.

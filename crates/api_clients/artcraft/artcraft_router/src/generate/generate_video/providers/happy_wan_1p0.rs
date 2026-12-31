@@ -235,7 +235,7 @@ mod tests {
           start_frame: Some(ImageRef::MediaFileToken(start_frame.clone())),
           ..Default::default()
         }).unwrap()
-      else { panic!("expected an ArtCraft HappyWan request"); };
+      else { panic!("expected an MOGA Studio HappyWan request"); };
 
       assert_eq!(request.request.aspect_ratio, Some(wire_ratio));
       assert_eq!(request.request.start_frame_image_media_token.as_ref(), Some(&start_frame));
@@ -253,7 +253,7 @@ mod tests {
         generate_audio: Some(false),
         ..Default::default()
       }).unwrap()
-    else { panic!("expected an ArtCraft HappyWan request"); };
+    else { panic!("expected an MOGA Studio HappyWan request"); };
     assert_eq!(state.request.duration_seconds, Some(45));
     assert_eq!(state.request.generate_audio, Some(false));
   }

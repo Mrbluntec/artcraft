@@ -1,4 +1,4 @@
-name: ArtCraft Linux release
+name: MOGA Studio Linux release
 on:
   push:
     branches: [release, artcraft-release, artcraft-linux]
@@ -210,7 +210,7 @@ jobs:
       - uses: storytold/craft-common-actions/actions/draft-release@main
         with:
           version: ${{ steps.version.outputs.value }}
-          app-title: ArtCraft
+          app-title: MOGA Studio
           tag-prefix: artcraft-v
           retain: "true"
           github-token: ${{ secrets.GITHUB_TOKEN }}

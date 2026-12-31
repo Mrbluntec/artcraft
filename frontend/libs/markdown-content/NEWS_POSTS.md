@@ -1,6 +1,6 @@
 # News Posts
 
-This directory contains markdown files for news/blog posts that appear in the ArtCraft app and website.
+This directory contains markdown files for news/blog posts that appear in the MOGA Studio app and website.
 
 ## Creating a New Post
 
@@ -30,7 +30,7 @@ thumbnail: https://optional-image-url.com/image.png
 
 ```markdown
 ---
-title: Welcome to the ArtCraft Blog
+title: Welcome to the MOGA Studio Blog
 abstract: We are excited to launch our new blog where we will share updates and tutorials.
 date: 2026-01-16
 thumbnail: https://example.com/blog-header.png
@@ -38,10 +38,10 @@ thumbnail: https://example.com/blog-header.png
 
 # Hello World!
 
-Welcome to the official **ArtCraft Blog**. This is where we'll be posting about:
+Welcome to the official **MOGA Studio Blog**. This is where we'll be posting about:
 
 - **New Features**: Be the first to know about the latest tools.
-- **Tutorials**: Learn how to get the most out of ArtCraft.
+- **Tutorials**: Learn how to get the most out of MOGA Studio.
 - **Community Showcases**: Highlighting amazing work created by our users.
 
 ## Stay Tuned

@@ -62,10 +62,10 @@ export function UpdateDialog({ isOpen, onClose }: { isOpen: boolean; onClose: ()
       closeOnOutsideClick={!installing}
     >
       <div className="flex flex-col gap-4 text-base-fg">
-        <p>ArtCraft{info ? ` ${info.current_version}` : ""}</p>
+        <p>MOGA Studio{info ? ` ${info.current_version}` : ""}</p>
         <div role="status" aria-live="polite">
           {!desktop ? "The web app updates when you reload. Open Releases to get the desktop app."
-            : installing ? "Downloading and verifying the update… ArtCraft will restart when it is ready."
+            : installing ? "Downloading and verifying the update… MOGA Studio will restart when it is ready."
               : checking ? "Checking for updates…"
                 : info?.maybe_available_version ? `${info.maybe_available_version} is available.`
                   : info ? "You're up to date." : null}
@@ -74,7 +74,7 @@ export function UpdateDialog({ isOpen, onClose }: { isOpen: boolean; onClose: ()
         {info?.maybe_available_version && (
           <p className="text-sm text-base-fg/70">
             {info.tasks_running ? "Finish or cancel running tasks, then check again before updating."
-              : info.can_install ? "Save your work before updating. ArtCraft will close and restart."
+              : info.can_install ? "Save your work before updating. MOGA Studio will close and restart."
                 : "Use Releases or your package manager to update this installation."}
           </p>
         )}

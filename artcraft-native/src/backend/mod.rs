@@ -1,4 +1,4 @@
-//! Everything that talks to the ArtCraft API. Calls run on a tokio runtime and report back as
+//! Everything that talks to the MOGA Studio API. Calls run on a tokio runtime and report back as
 //! [`Event`]s, which the UI drains once per frame; nothing here blocks the UI thread.
 
 pub mod audio;
@@ -54,7 +54,7 @@ const MODEL_LIST_ATTEMPTS: u32 = 3;
 const MODEL_LIST_BACKOFF: Duration = Duration::from_millis(250);
 /// The share link base (`SHARE_URL_BASE`).
 pub const SHARE_URL_BASE: &str = "https://getartcraft.com/media/";
-/// fal's cost estimate (the provider-aware legacy endpoint; OmniGen only prices ArtCraft).
+/// fal's cost estimate (the provider-aware legacy endpoint; OmniGen only prices MOGA Studio).
 const PROVIDER_COST_PATH: &str = "/v1/generate/cost_estimate/image";
 /// Characters are made for this model (the Tauri app's `CharactersModal`).
 const CHARACTER_MODEL: &str = "seedance_2p0";
@@ -253,7 +253,7 @@ impl Backend {
         Err(err) => {
           warn!("Session check failed: {err}");
           let _ = tx.send(Event::Session(None));
-          let _ = tx.send(Event::Toast { error: true, message: format!("Couldn't reach ArtCraft: {err}") });
+          let _ = tx.send(Event::Toast { error: true, message: format!("Couldn't reach MOGA Studio: {err}") });
         },
       }
     });
@@ -939,10 +939,10 @@ fn api_error_message(err: &ApiError) -> String {
     _ => None,
   };
   let fallback = match err {
-    ApiError::Unauthorized(_) | ApiError::Forbidden(_) => "Please sign in to ArtCraft.".to_owned(),
+    ApiError::Unauthorized(_) | ApiError::Forbidden(_) => "Please sign in to MOGA Studio.".to_owned(),
     ApiError::PaymentRequired(_) => "You don't have enough credits for this.".to_owned(),
     ApiError::TooManyRequests(_) => "Too many requests. Please wait a moment.".to_owned(),
-    ApiError::NetworkError(_) | ApiError::Timeout(_) => "Couldn't reach ArtCraft. Check your connection.".to_owned(),
+    ApiError::NetworkError(_) | ApiError::Timeout(_) => "Couldn't reach MOGA Studio. Check your connection.".to_owned(),
     other => format!("{other:?}"),
   };
   body.and_then(body_message).unwrap_or(fallback)

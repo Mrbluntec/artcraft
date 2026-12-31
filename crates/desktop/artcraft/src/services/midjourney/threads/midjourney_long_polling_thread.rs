@@ -190,7 +190,7 @@ mod tests {
     }
     let credentials = MidjourneyCredentialManager::initialize_from_disk_infallible(&root);
     let header = std::fs::read_to_string(std::env::var("ARTCRAFT_TEST_BACKEND_COOKIES")?)?;
-    let storyteller_credentials = StorytellerCredentialSet::parse_multi_cookie_header(header.trim())?.ok_or_else(|| anyhow::anyhow!("No ArtCraft backend cookies"))?;
+    let storyteller_credentials = StorytellerCredentialSet::parse_multi_cookie_header(header.trim())?.ok_or_else(|| anyhow::anyhow!("No MOGA Studio backend cookies"))?;
     let storyteller = StorytellerCredentialManager::initialize_empty(&root);
     storyteller.set_credentials(&storyteller_credentials)?;
     let config = AppEnvConfigs { storyteller_host: ApiHost::Storyteller };

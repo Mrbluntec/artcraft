@@ -21,9 +21,9 @@ pub struct ImageGenerationDraftContext<'a> {
   /// authenticated calls (e.g. KinoviWeb/Kinovi uploads).
   pub client: Option<&'a RouterClient>,
 
-  /// Optional: a map of Media File Tokens to their ArtCraft URLs.
+  /// Optional: a map of Media File Tokens to their MOGA Studio URLs.
   /// Required only when the draft has unresolved `MediaFileToken` image
-  /// inputs that must be downloaded from ArtCraft and re-uploaded to the
+  /// inputs that must be downloaded from MOGA Studio and re-uploaded to the
   /// target provider's CDN.
   pub media_file_to_artcraft_url_map: Option<&'a HashMap<MediaFileToken, String>>,
 }

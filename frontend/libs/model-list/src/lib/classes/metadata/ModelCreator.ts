@@ -18,7 +18,7 @@ export enum ModelCreator {
   Higgsfield = "Higgsfield",
   Alibaba = "Alibaba", // qwen and wanvideo
   Vidu = "Vidu",
-  ArtCraft = "ArtCraft",
+  MOGA Studio = "MOGA Studio",
   Grok = "Grok",
   WorldLabs = "WorldLabs",
   Beeble = "Beeble",
@@ -31,7 +31,7 @@ export const modelCreatorFromBackend = (
 ): ModelCreator | undefined => {
   switch (raw) {
     case "alibaba": return ModelCreator.Alibaba;
-    case "artcraft": return ModelCreator.ArtCraft;
+    case "artcraft": return ModelCreator.MOGA Studio;
     case "beeble": return ModelCreator.Beeble;
     case "black_forest_labs": return ModelCreator.BlackForestLabs;
     case "bytedance": return ModelCreator.Bytedance;

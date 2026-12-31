@@ -9,7 +9,7 @@ use tokens::tokens::media_files::MediaFileToken;
 
 use crate::core::commands::enqueue::generate_error::GenerateError;
 
-/// Upload raw image bytes to ArtCraft, returning the resulting MediaFileToken.
+/// Upload raw image bytes to MOGA Studio, returning the resulting MediaFileToken.
 ///
 /// This is NOT marked as an intermediate system file — the image will appear
 /// in the user's gallery.

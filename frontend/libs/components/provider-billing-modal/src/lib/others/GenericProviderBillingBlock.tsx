@@ -18,7 +18,7 @@ export function GenericProviderBillingBlock({
       </h2>
       <p className="text-sm leading-relaxed text-base-fg/60">
         Please set up {serviceProviderName} on their website to use it with
-        ArtCraft.
+        MOGA Studio.
       </p>
     </div>
   );

@@ -1,7 +1,7 @@
 use crate::generate::generate_image::image_generation_cost_estimate::ImageGenerationCostEstimate;
 use crate::generate::generate_image::providers::midjourney::request::MidjourneyRequestState;
 
-/// Direct Midjourney uses the user's paid subscription; it consumes no ArtCraft credits.
+/// Direct Midjourney uses the user's paid subscription; it consumes no MOGA Studio credits.
 pub struct MidjourneyCostState;
 
 impl MidjourneyCostState {

@@ -5,7 +5,7 @@ use crate::generate::generate_video::providers::artcraft::preview_model::request
 
 // ── Pricing constants ──
 //
-// ArtCraft credits: 100 credits = $1.00. Credits always equal USD cents.
+// MOGA Studio credits: 100 credits = $1.00. Credits always equal USD cents.
 
 /// USD cents per second by resolution:
 ///   480p:  $0.10/s = 10.0 ¢/s

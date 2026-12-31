@@ -12,14 +12,14 @@ use crate::theme;
 use crate::ui::icons::{self, Icon};
 use crate::ui::widgets;
 
-/// Home: what ArtCraft does and where to start. Returns a page to open.
+/// Home: what MOGA Studio does and where to start. Returns a page to open.
 pub fn home(ui: &mut Ui, signed_in: bool, requests: &mut Vec<AppRequest>) -> Option<Page> {
   let mut open = None;
   let area = ui.max_rect();
   let width = (area.width() - 64.0).min(960.0);
   let mut col = ui.new_child(egui::UiBuilder::new().max_rect(Rect::from_min_size(pos2(area.center().x - width / 2.0, area.top() + 56.0), vec2(width, area.height() - 56.0))));
   let ui = &mut col;
-  widgets::hud(ui, "01 / ArtCraft", theme::FAINT);
+  widgets::hud(ui, "01 / MOGA Studio", theme::FAINT);
   ui.add_space(10.0);
   ui.label(widgets::heading("Capable tools for artists.", 52.0));
   ui.add_space(10.0);
@@ -108,7 +108,7 @@ pub fn library(ui: &mut Ui, env: &mut Env<'_>, feed: &mut FeedStore) {
 /// A tool that hasn't come to the native app yet.
 pub fn coming_soon(ui: &mut Ui, page: Page) {
   let area = ui.max_rect();
-  placeholder(ui, area, page.label(), "This tool is coming to the native app. You can use it in the ArtCraft web app in the meantime.", Some(format!("{WEB_APP_URL}{}", page.web_path())));
+  placeholder(ui, area, page.label(), "This tool is coming to the native app. You can use it in the MOGA Studio web app in the meantime.", Some(format!("{WEB_APP_URL}{}", page.web_path())));
 }
 
 /// The bordered, corner-marked splash used for empty and placeholder pages.

@@ -74,7 +74,7 @@ impl Page {
   /// The breadcrumb trail (`Create › Image`).
   pub fn crumbs(self) -> (&'static str, &'static str) {
     match self {
-      Page::Home => ("ArtCraft", "Home"),
+      Page::Home => ("MOGA Studio", "Home"),
       Page::CreateImage | Page::CreateVideo | Page::CreateAudio | Page::Object3d | Page::World3d => ("Create", self.label()),
       Page::Library => ("Assets", "Library"),
       _ => ("Studio", self.label()),
@@ -138,7 +138,7 @@ pub enum ShellAction {
   ToggleSelect,
 }
 
-/// The custom title bar: the ArtCraft mark (home) and the sidebar toggle at the left, the
+/// The custom title bar: the MOGA Studio mark (home) and the sidebar toggle at the left, the
 /// account and (on Windows and Linux) the caption buttons at the right; the rest drags the window.
 pub fn titlebar(ui: &mut Ui, account: &Account<'_>, mark: &egui::TextureHandle) -> Option<ShellAction> {
   let mut action = None;

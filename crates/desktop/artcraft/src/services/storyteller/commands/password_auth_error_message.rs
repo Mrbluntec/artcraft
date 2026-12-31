@@ -9,7 +9,7 @@ pub(super) fn password_auth_error_message(error: &LoginChallengeClientError, is_
   let Some(status) = error.status else {
     return match error.message {
       "Unable to reach the login server" => {
-        "Couldn't reach the ArtCraft servers. Check your internet connection and try again.".to_owned()
+        "Couldn't reach the MOGA Studio servers. Check your internet connection and try again.".to_owned()
       }
       _ => "Something went wrong while signing in. Please try again.".to_owned(),
     };
@@ -18,7 +18,7 @@ pub(super) fn password_auth_error_message(error: &LoginChallengeClientError, is_
     return "Too many attempts. Please wait a minute and try again.".to_owned();
   }
   if status >= 500 {
-    return "ArtCraft's servers are having trouble right now. Please try again in a few minutes.".to_owned();
+    return "MOGA Studio's servers are having trouble right now. Please try again in a few minutes.".to_owned();
   }
   if let Some(message) = error.maybe_rejection.as_ref().and_then(rejection_message) {
     return message;
@@ -192,7 +192,7 @@ mod tests {
       let error = rejected(500, Some("ServerError"), Some("server error"), &[]);
       assert_eq!(
         signup_message(&error),
-        "ArtCraft's servers are having trouble right now. Please try again in a few minutes."
+        "MOGA Studio's servers are having trouble right now. Please try again in a few minutes."
       );
     }
 
@@ -201,7 +201,7 @@ mod tests {
       let error = LoginChallengeClientError::invalid("Unable to reach the login server");
       assert_eq!(
         login_message(&error),
-        "Couldn't reach the ArtCraft servers. Check your internet connection and try again."
+        "Couldn't reach the MOGA Studio servers. Check your internet connection and try again."
       );
     }
 

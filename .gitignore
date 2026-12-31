@@ -101,7 +101,7 @@ scraps/
 windows/sqlite/sqlite3.exp
 windows/sqlite/sqlite3.lib
 
-# ArtCraft Windows DLLs
+# MOGA Studio Windows DLLs
 crates/desktop/src-tauri/*.dll
 windows_dlls/
 

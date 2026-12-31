@@ -9,7 +9,7 @@ use crate::generate::generate_video::providers::artcraft::grok_imagine_video::re
 use crate::generate::generate_video::video_generation_draft_or_request::VideoGenerationDraftOrRequest;
 use crate::generate::generate_video::video_generation_request::VideoGenerationRequest;
 
-/// Build an ArtCraft-routed Grok Imagine Video request.
+/// Build an MOGA Studio-routed Grok Imagine Video request.
 ///
 /// xAI's grok-imagine-video supports 480p and 720p (no 1080p — see
 /// VideoResolution docs in grok_api_client), and does NOT have a 21:9
@@ -125,7 +125,7 @@ mod tests {
 
     #[test]
     fn url_start_frame_rejected() {
-      // ArtCraft's omni endpoint requires media tokens — URLs are rejected
+      // MOGA Studio's omni endpoint requires media tokens — URLs are rejected
       // (unlike the direct Grok provider, which is URL-only).
       let result = build_artcraft_grok_imagine_video(GenerateVideoRequestBuilder {
         start_frame: Some(ImageRef::Url("https://example.com".to_string())),

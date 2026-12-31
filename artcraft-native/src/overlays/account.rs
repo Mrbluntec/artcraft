@@ -31,7 +31,7 @@ impl LoginDialog {
     let mut action = None;
     let close = widgets::modal(ctx, Id::new("login"), 420.0, |ui| {
       ui.horizontal(|ui| {
-        ui.label(widgets::heading("Sign in to ArtCraft", 24.0));
+        ui.label(widgets::heading("Sign in to MOGA Studio", 24.0));
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
           if widgets::ghost(ui, Icon::X, None, "Close", false).clicked() {
             action = Some(LoginAction::Close);
@@ -39,7 +39,7 @@ impl LoginDialog {
         });
       });
       ui.add_space(4.0);
-      ui.label(egui::RichText::new("Use your ArtCraft account to generate images and videos.").color(theme::MUTED));
+      ui.label(egui::RichText::new("Use your MOGA Studio account to generate images and videos.").color(theme::MUTED));
       ui.add_space(16.0);
       let width = ui.available_width();
       match &self.device {
@@ -171,7 +171,7 @@ pub fn settings_dialog(ctx: &egui::Context, enter_to_generate: &mut bool, userna
     ui.add_space(18.0);
     widgets::hud(ui, "About", theme::FAINT);
     ui.add_space(6.0);
-    ui.label(egui::RichText::new(format!("ArtCraft native {}", env!("CARGO_PKG_VERSION"))).size(13.0).color(theme::MUTED));
+    ui.label(egui::RichText::new(format!("MOGA Studio native {}", env!("CARGO_PKG_VERSION"))).size(13.0).color(theme::MUTED));
     if widgets::button(ui, Some(Icon::Folder), "Open data folder", widgets::Kind::Secondary, 0.0, theme::CONTROL_H).clicked() {
       if let Err(err) = open::that(data_root) {
         log::warn!("Couldn't open {}: {err}", data_root.display());

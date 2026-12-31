@@ -18,7 +18,7 @@ use crate::generate::generate_video::providers::artcraft::happy_horse_1p0::reque
 // The upstream package is now 525,000 credits for $2,159.0909 (~243 credits/$1),
 // but user pricing is intentionally kept at the 193-derived rates.
 //
-// ArtCraft credits: 100 credits = $1.00, so ArtCraft credits = USD cents.
+// MOGA Studio credits: 100 credits = $1.00, so MOGA Studio credits = USD cents.
 // We compute USD cents from upstream credits ÷ credits_per_dollar × 100.
 
 const UPSTREAM_CREDITS_PER_SECOND_720P: u32 = 33;
@@ -54,7 +54,7 @@ impl ArtcraftHappyHorse1p0CostState {
 
     let usd_cents = (upstream_credits as f64 / UPSTREAM_CREDITS_PER_DOLLAR * 100.0).round() as u64;
 
-    // ArtCraft credits = USD cents.
+    // MOGA Studio credits = USD cents.
     VideoGenerationCostEstimate {
       cost_in_credits: Some(usd_cents),
       cost_in_usd_cents: Some(usd_cents),

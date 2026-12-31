@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Build, sign and (optionally) notarize the macOS release artifact for ArtCraft Native:
+# Build, sign and (optionally) notarize the macOS release artifact for MOGA Studio Native:
 #
-#   $DIST/artcraft-native-<version>-macos-<arch>.dmg    ArtCraft.app on a drag-to-Applications DMG
+#   $DIST/artcraft-native-<version>-macos-<arch>.dmg    MOGA Studio.app on a drag-to-Applications DMG
 #
 # Usage: packaging/macos/package.sh [--arch aarch64|x86_64|universal] [--skip-build | --build-only]
 #
@@ -77,7 +77,7 @@ mkdir -p "$CARGO_TARGET_DIR"
 WORK="$(mktemp -d "$CARGO_TARGET_DIR/macos-package-$ARCH.XXXXXX")"
 # Set KEEP_WORK=1 to preserve the assembled app directory for debugging on exit.
 trap 'if [[ "${KEEP_WORK:-0}" = 1 ]]; then echo "keeping work dir: $WORK" >&2; else rm -rf "$WORK"; fi' EXIT
-APP="$WORK/ArtCraft.app"
+APP="$WORK/MOGA Studio.app"
 # Use the artcraft-native slug deliberately while the Tauri app (artcraft) and native app coexist.
 DMG="$DIST/artcraft-native-$VERSION-macos-$ARCH.dmg"
 
@@ -93,7 +93,7 @@ else
   warn "macOS: APPLE_ID / APPLE_PASSWORD / APPLE_TEAM_ID incomplete; signed but not notarized"
 fi
 
-echo "==> ArtCraft Native $VERSION for macOS ($ARCH), identity: $IDENTITY, notarize: $NOTARIZE"
+echo "==> MOGA Studio Native $VERSION for macOS ($ARCH), identity: $IDENTITY, notarize: $NOTARIZE"
 
 # ---- build -------------------------------------------------------------------------------------
 if [[ "$SKIP_BUILD" = 0 ]]; then
@@ -151,16 +151,16 @@ notarize() {
   fi
 }
 
-# ---- ArtCraft.app ------------------------------------------------------------------------------
+# ---- MOGA Studio.app ------------------------------------------------------------------------------
 echo "==> assembling $APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/Licenses"
-cp "$WORK/bin/artcraft-native" "$APP/Contents/MacOS/ArtCraft"
+cp "$WORK/bin/artcraft-native" "$APP/Contents/MacOS/MOGA Studio"
 ICON_SRC="$ROOT/crates/desktop/artcraft/icons/icon.icns"
 if [[ ! -f "$ICON_SRC" ]]; then
   echo "error: missing app icon $ICON_SRC" >&2
   exit 1
 fi
-cp "$ICON_SRC" "$APP/Contents/Resources/ArtCraft.icns"
+cp "$ICON_SRC" "$APP/Contents/Resources/MOGA Studio.icns"
 copy_docs "$APP/Contents/Resources/Licenses"
 
 sed -e "s/@APP_ID@/$APP_ID/g" -e "s/@VERSION@/$VERSION/g" -e "s/@SHORT_VERSION@/$SHORT_VERSION/g" \
@@ -170,13 +170,13 @@ plutil -lint "$APP/Contents/Info.plist"
 printf 'APPL????' >"$APP/Contents/PkgInfo"
 
 # Sign inside-out: nested executable first, then the bundle itself.
-sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP/Contents/MacOS/ArtCraft"
+sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP/Contents/MacOS/MOGA Studio"
 sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP"
 codesign --verify --strict --deep --verbose=2 "$APP"
 
 if [[ "$NOTARIZE" = 1 ]]; then
-  ditto -c -k --keepParent "$APP" "$WORK/ArtCraft-notarize.zip"
-  notarize "$WORK/ArtCraft-notarize.zip"
+  ditto -c -k --keepParent "$APP" "$WORK/MOGA Studio-notarize.zip"
+  notarize "$WORK/MOGA Studio-notarize.zip"
   retry xcrun stapler staple "$APP"
   retry xcrun stapler validate "$APP"
   spctl --assess --type execute -vvv "$APP"
@@ -186,7 +186,7 @@ fi
 echo "==> building $DMG"
 STAGE="$WORK/dmg"
 mkdir -p "$STAGE"
-ditto "$APP" "$STAGE/ArtCraft.app"
+ditto "$APP" "$STAGE/MOGA Studio.app"
 ln -s /Applications "$STAGE/Applications"
 if [[ -f "$HERE/dmg/background.tiff" ]] && [[ -f "$HERE/dmg/dmg-layout.DS_Store" ]]; then
   mkdir -p "$STAGE/.background"
@@ -194,7 +194,7 @@ if [[ -f "$HERE/dmg/background.tiff" ]] && [[ -f "$HERE/dmg/dmg-layout.DS_Store"
   cp "$HERE/dmg/dmg-layout.DS_Store" "$STAGE/.DS_Store"
 fi
 rm -f "$DMG"
-retry hdiutil create -volname "ArtCraft" -srcfolder "$STAGE" -fs HFS+ -format UDZO -imagekey zlib-level=9 -ov "$DMG"
+retry hdiutil create -volname "MOGA Studio" -srcfolder "$STAGE" -fs HFS+ -format UDZO -imagekey zlib-level=9 -ov "$DMG"
 sign "$DMG"
 codesign --verify --strict --verbose=2 "$DMG"
 if [[ "$NOTARIZE" = 1 ]]; then

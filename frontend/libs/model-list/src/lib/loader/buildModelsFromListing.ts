@@ -369,7 +369,7 @@ const resolutionLabel = (value: string): string => {
 };
 
 // Guess a creator from the API's `model_creator`, then the overlay, then the
-// model-id prefix, then ArtCraft.
+// model-id prefix, then MOGA Studio.
 const creatorFor = (
   raw: string | null | undefined,
   modelId: string,
@@ -381,5 +381,5 @@ const creatorFor = (
   for (const [prefix, creator] of MODEL_ID_PREFIX_CREATORS) {
     if (modelId.startsWith(prefix)) return creator;
   }
-  return ModelCreator.ArtCraft;
+  return ModelCreator.MOGA Studio;
 };

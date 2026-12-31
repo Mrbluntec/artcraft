@@ -1,6 +1,6 @@
-//! Shared pricing for the Seedance 2.0 family of ArtCraft providers.
+//! Shared pricing for the Seedance 2.0 family of MOGA Studio providers.
 //!
-//! ArtCraft credits equal USD cents (100 credits = $1.00).
+//! MOGA Studio credits equal USD cents (100 credits = $1.00).
 
 use enums::common::generation::common_resolution::CommonResolution;
 use kinovi_web_client::generate::video::generate_seedance_2p5::{
@@ -14,7 +14,7 @@ use kinovi_web_client::generate::video::generate_seedance_2p5::{
 /// 4K output price, in hundredths of a USD cent per second (92.50 ¢/s).
 const FOUR_K_CENTI_CENTS_PER_SECOND: u64 = 9250;
 
-/// ArtCraft's price (USD cents) for Seedance 2.0 at 4K with no reference
+/// MOGA Studio's price (USD cents) for Seedance 2.0 at 4K with no reference
 /// videos attached. Each model prices reference videos through its own
 /// with-reference rate card. The cost scales with duration and batch count,
 /// rounded up to whole cents.
@@ -57,7 +57,7 @@ const BYTEPLUS_MINI_CENTS_PER_SECOND_720P: f64 = 9.10;
 /// BytePlus / BytePlus Ultra Mini — 720p reference-video surcharge, USD cents per second.
 const BYTEPLUS_MINI_VIDEO_REFERENCE_SURCHARGE_CENTS_PER_SECOND_720P: f64 = 1.85;
 
-/// ArtCraft's price (USD cents) for the regular Seedance 2.0 Mini.
+/// MOGA Studio's price (USD cents) for the regular Seedance 2.0 Mini.
 ///
 /// Only 480p and 720p are offered; any other resolution prices at 720p. A
 /// reference video adds the per-second surcharge. The fractional total is
@@ -80,7 +80,7 @@ pub fn seedance_2p0_mini_usd_cents(
   )
 }
 
-/// ArtCraft's price (USD cents) for the Seedance 2.0 BytePlus Mini and
+/// MOGA Studio's price (USD cents) for the Seedance 2.0 BytePlus Mini and
 /// BytePlus Ultra Mini (which share the same rates).
 ///
 /// Only 480p and 720p are offered; any other resolution prices at 720p. A
@@ -115,7 +115,7 @@ const SEEDANCE_2P5_PREVIEW_CENTS_PER_SECOND_480P: f64 = 21.38234568;
 /// Seedance 2.5 Preview — 720p price, USD cents per second.
 const SEEDANCE_2P5_PREVIEW_CENTS_PER_SECOND_720P: f64 = 42.76469136;
 
-/// ArtCraft's price (USD cents) for Seedance 2.5 Preview.
+/// MOGA Studio's price (USD cents) for Seedance 2.5 Preview.
 ///
 /// Only 480p and 720p are offered; any other resolution prices at 720p.
 /// References never affect the price and there is no batching. The fractional
@@ -146,7 +146,7 @@ const SEEDANCE_2P5_VIDEO_REFERENCE_CENTS_PER_SECOND_720P: f64 = 15.84362140;
 /// Seedance 2.5 — 1080p price with video references, USD cents per second.
 const SEEDANCE_2P5_VIDEO_REFERENCE_CENTS_PER_SECOND_1080P: f64 = 27.39973680;
 
-/// ArtCraft's price (USD cents) for Seedance 2.5.
+/// MOGA Studio's price (USD cents) for Seedance 2.5.
 ///
 /// 480p, 720p, and 1080p are offered; any other resolution prices at 720p
 /// (the request planner maps unsupported resolutions before pricing, so
@@ -208,7 +208,7 @@ const SEEDANCE_2P5_ULTRA_VIDEO_REFERENCE_CENTS_PER_SECOND_720P: f64 = 18.7242798
 /// Seedance 2.5 Ultra — 1080p price with video references, USD cents per second.
 const SEEDANCE_2P5_ULTRA_VIDEO_REFERENCE_CENTS_PER_SECOND_1080P: f64 = 29.93674947;
 
-/// ArtCraft's price (USD cents) for Seedance 2.5 Ultra.
+/// MOGA Studio's price (USD cents) for Seedance 2.5 Ultra.
 ///
 /// 480p, 720p, and 1080p are offered; any other resolution prices at 720p
 /// (the request planner maps unsupported resolutions before pricing, so

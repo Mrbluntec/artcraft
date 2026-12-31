@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# Shared setup for ArtCraft Native macOS packaging scripts. Source it: `. "$(dirname "$0")/../env.sh"`.
+# Shared setup for MOGA Studio Native macOS packaging scripts. Source it: `. "$(dirname "$0")/../env.sh"`.
 # Adapted from MailCraft, FieldCraft, and ProjectCraft packaging (MIT OR Apache-2.0).
 #
 # Exports:
@@ -48,7 +48,7 @@ case "${CARGO_TARGET_DIR:-}" in
 esac
 export CARGO_TARGET_DIR
 
-APP_ID="ai.artcraft.native"
+APP_ID="ec.moga.studio"
 export APP_ID
 
 # Emit a GitHub Actions warning (plain stderr outside Actions).
@@ -68,7 +68,7 @@ copy_docs() {
   copy_font_licences "$dest"
 }
 
-# Copy bundled font licences (ArtCraft Native fonts, egui default fonts, and optional CRAFT_FONTS_DIR).
+# Copy bundled font licences (MOGA Studio Native fonts, egui default fonts, and optional CRAFT_FONTS_DIR).
 copy_font_licences() {
   local dest="$1" f
   mkdir -p "$dest/artcraft-native-fonts" "$dest/egui-default-fonts"

@@ -40,7 +40,7 @@ async fn discord_main_loop(mut client: DiscordIpcClient) -> AnyhowResult<()> {
     client.set_activity(discord_rich_presence::activity::Activity::new()
         //.state("Anyone can make arts!")
         .state("GetArtCraft.com")
-        .details("Crafting Arts with ArtCraft")
+        .details("Crafting Arts with MOGA Studio")
         .activity_type(discord_rich_presence::activity::ActivityType::Playing)
         .assets(assets))
         .map_err(|err| anyhow!("Error setting Discord activity: {:?}", err))?;

@@ -10,7 +10,7 @@ pub struct MeshGenerationDraftContext<'a> {
   /// Optional: the router client, needed for providers that require authentication.
   pub client: Option<&'a RouterClient>,
 
-  /// Optional context: a map of Media File Tokens to their ArtCraft URLs
+  /// Optional context: a map of Media File Tokens to their MOGA Studio URLs
   /// Only needed if we have to fetch these assets and upload them to another provider.
   pub media_file_to_artcraft_url_map: Option<&'a HashMap<MediaFileToken, String>>,
 }
