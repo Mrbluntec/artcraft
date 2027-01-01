@@ -16,7 +16,7 @@ for format in deb rpm AppImage; do
   cp "${files[0]}" "dist/release/$base.$format"
 done
 if [[ "$arch" != riscv64 ]]; then
-  zsyncmake -u "https://github.com/storytold/artcraft/releases/download/artcraft-v$version/$base.AppImage" \
+  zsyncmake -u "https://github.com/Mrbluntec/artcraft/releases/download/artcraft-v$version/$base.AppImage" \
     -o "dist/release/$base.AppImage.zsync" "dist/release/$base.AppImage"
 fi
 work="$(mktemp -d)"

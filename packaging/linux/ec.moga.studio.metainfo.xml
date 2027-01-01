@@ -9,8 +9,8 @@
     <name>MOGA Studio</name>
   </developer>
   <url type="homepage">https://getartcraft.com</url>
-  <url type="bugtracker">https://github.com/storytold/artcraft/issues</url>
-  <url type="vcs-browser">https://github.com/storytold/artcraft</url>
+  <url type="bugtracker">https://github.com/Mrbluntec/artcraft/issues</url>
+  <url type="vcs-browser">https://github.com/Mrbluntec/artcraft</url>
   <url type="contact">https://discord.gg/artcraft</url>
   <description>
     <p>MOGA Studio is a creative desktop workspace for generating AI images and video with connected AI providers.</p>
